@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classgram IX.B</title>
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #405DE6;
+            --secondary: #5851DB;
+            --accent: #833AB4;
+            --dark: #C13584;
+            --danger: #E1306C;
+            --light: #F5F5F5;
+            --dark-bg: #121212;
+            --text: #262626;
+            --border: #dbdbdb;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ===== AUTH PAGES ===== */
+        .auth-container {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .auth-container input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        .auth-container input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .auth-container button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .auth-container button:hover {
+            transform: translateY(-2px);
+        }
+
+        .auth-container .switch {
+            margin-top: 20px;
+            color: var(--text);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* ===== MAIN APP ===== */
+        #app {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-icons i {
+            font-size: 24px;
+            color: var(--text);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary);
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        main {
+            flex: 1;
+            display: flex;
+            max-width: 935px;
+            margin: 30px auto;
+            width: 100%;
+            gap: 30px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .user-profile img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .user-info p {
+            color: #8e8e8e;
+            font-size: 14px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            color: var(--primary);
+        }
+
+        .menu-item i {
+            font-size: 20px;
+        }
+
+        /* ===== FEED ===== */
+        .feed {
+            flex: 2;
+        }
+
+        .post {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .post-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .post-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .post-header h4 {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .post-header span {
+            color: #8e8e8e;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        .post-content img {
+            width: 100%;
+            height: auto;
+            max-height: 600px;
+            object-fit: cover;
+        }
+
+        .post-actions {
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .post-actions i {
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .post-actions i:hover {
+            background: var(--light);
+        }
+
+        .like-btn.liked {
+            color: var(--danger);
+        }
+
+        .post-caption {
+            padding: 0 15px 10px;
+        }
+
+        .post-caption p {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .post-caption p strong {
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .post-comments {
+            padding: 0 15px 15px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .comment {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .comment img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-text {
+            background: var(--light);
+            padding: 6px 10px;
+            border-radius: 15px;
+            flex: 1;
+        }
+
+        .comment-text strong {
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .add-comment {
+            padding: 10px 15px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .add-comment input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .add-comment button {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* ===== CREATE POST ===== */
+        .create-post {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .create-post textarea {
+            width: 100%;
+            border: none;
+            outline: none;
+            resize: none;
+            font-size: 14px;
+            min-height: 80px;
+            margin-bottom: 15px;
+        }
+
+        .create-post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .create-post-actions i {
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .create-post-actions i:hover {
+            background: var(--light);
+        }
+
+        .post-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .post-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* ===== CHAT ===== */
+        .chat-container {
+            display: none;
+            flex-direction: column;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            height: calc(100vh - 100px);
+            max-width: 400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .chat-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .chat-header h3 {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: var(--light);
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 10px 15px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .chat-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        /* ===== PROFILE ===== */
+        .profile-container {
+            display: none;
+            flex-direction: column;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 3px solid var(--primary);
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-username {
+            color: #8e8e8e;
+            font-size: 16px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: #8e8e8e;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .profile-bio {
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .profile-posts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .profile-post {
+            aspect-ratio: 1;
+            background: var(--light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .profile-post img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--light);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            opacity: 0.9;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #8e8e8e;
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s, fadeOut 0.5s 2.5s forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(200px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: static;
+                width: 100%;
+            }
+
+            .profile-stats {
+                gap: 20px;
+            }
+
+            .profile-posts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 25px 20px;
+            }
+
+            .nav-icons {
+                gap: 15px;
+            }
+
+            .profile-posts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- ===== NOTIFICATION ===== -->
+    <div class="notification" id="notification"></div>
+
+    <!-- ===== LOGIN PAGE ===== -->
+    <div id="loginPage" class="auth-container">
+        <h2><i class="fas fa-graduation-cap"></i> Classgram IX.B</h2>
+        <p style="color: #8e8e8e; margin-bottom: 20px;">Login untuk melihat postingan kelas</p>
+        
+        <input type="text" id="loginUsername" placeholder="Username" value="siswa01">
+        <input type="password" id="loginPassword" placeholder="Password" value="123456">
+        
+        <button onclick="login()">Login</button>
+        
+        <p class="switch" onclick="showRegister()">Belum punya akun? Daftar</p>
+    </div>
+
+    <!-- ===== REGISTER PAGE ===== -->
+    <div id="registerPage" class="auth-container" style="display: none;">
+        <h2><i class="fas fa-user-plus"></i> Daftar Akun</h2>
+        <p style="color: #8e8e8e; margin-bottom: 20px;">Buat akun Classgram IX.B</p>
+        
+        <input type="text" id="regUsername" placeholder="Username" value="siswa01">
+        <input type="password" id="regPassword" placeholder="Password" value="123456">
+        <input type="text" id="regName" placeholder="Nama Lengkap" value="Siswa Satu">
+        <input type="text" id="regClass" placeholder="Kelas" value="IX.B">
+        
+        <button onclick="register()">Daftar</button>
+        
+        <p class="switch" onclick="showLogin()">Sudah punya akun? Login</p>
+    </div>
+
+    <!-- ===== MAIN APP ===== -->
+    <div id="app">
+        <!-- ===== HEADER ===== -->
+        <header>
+            <div class="logo">Classgram IX.B</div>
+            <div class="nav-icons">
+                <i class="fas fa-home" onclick="showFeed()" title="Beranda"></i>
+                <i class="fas fa-comment" onclick="showChat()" title="Chat">
+                    <span class="badge" id="chatBadge" style="display: none;">3</span>
+                </i>
+                <i class="fas fa-user" onclick="showProfile()" title="Profil"></i>
+                <i class="fas fa-sign-out-alt" onclick="logout()" title="Logout"></i>
+            </div>
+        </header>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main>
+            <!-- ===== SIDEBAR ===== -->
+            <aside class="sidebar">
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?img=1" id="sidebarAvatar">
+                    <div class="user-info">
+                        <h3 id="sidebarName">Siswa Satu</h3>
+                        <p id="sidebarClass">IX.B</p>
+                    </div>
+                </div>
+
+                <div class="menu-item active" onclick="showFeed()">
+                    <i class="fas fa-home"></i>
+                    <span>Beranda</span>
+                </div>
+                <div class="menu-item" onclick="showChat()">
+                    <i class="fas fa-comment"></i>
+                    <span>Chat</span>
+                </div>
+                <div class="menu-item" onclick="showProfile()">
+                    <i class="fas fa-user"></i>
+                    <span>Profil</span>
+                </div>
+                <div class="menu-item" onclick="showCreatePost()">
+                    <i class="fas fa-plus-square"></i>
+                    <span>Buat Postingan</span>
+                </div>
+            </aside>
+
+            <!-- ===== FEED ===== -->
+            <section class="feed" id="feedSection">
+                <!-- Posts will be loaded here -->
+            </section>
+
+            <!-- ===== CREATE POST ===== -->
+            <section class="create-post" id="createPostSection" style="display: none;">
+                <textarea id="postCaption" placeholder="Ceritakan hari ini..."></textarea>
+                <div class="create-post-actions">
+                    <i class="fas fa-image" onclick="alert('Fitur upload gambar belum tersedia')"></i>
+                    <button class="post-btn" onclick="createPost()">Posting</button>
+                </div>
+            </section>
+
+            <!-- ===== CHAT ===== -->
+            <section class="chat-container" id="chatSection">
+                <div class="chat-header">
+                    <img src="https://i.pravatar.cc/150?img=2">
+                    <h3>Group IX.B</h3>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be loaded here -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Ketik pesan..." onkeypress="if(event.key==='Enter') sendChat()">
+                    <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </section>
+
+            <!-- ===== PROFILE ===== -->
+            <section class="profile-container" id="profileSection">
+                <div class="profile-header">
+                    <img src="https://i.pravatar.cc/150?img=1" class="profile-avatar" id="profileAvatar">
+                    <h2 class="profile-name" id="profileName">Siswa Satu</h2>
+                    <p class="profile-username" id="profileUsername">@siswa01</p>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="postCount">5</div>
+                            <div class="stat-label">Postingan</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24</div>
+                            <div class="stat-label">Followers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">18</div>
+                            <div class="stat-label">Following</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-bio">
+                    <p>Siswa kelas IX.B yang suka belajar dan berbagi momen seru di sekolah! 📚✨</p>
+                </div>
+                <div class="profile-posts">
+                    <div class="profile-post"><img src="https://picsum.photos/seed/1/200/200"></div>
+                    <div class="profile-post"><img src="https://picsum.photos/seed/2/200/200"></div>
+                    <div class="profile-post"><img src="https://picsum.photos/seed/3/200/200"></div>
+                    <div class="profile-post"><img src="https://picsum.photos/seed/4/200/200"></div>
+                    <div class="profile-post"><img src="https://picsum.photos/seed/5/200/200"></div>
+                    <div class="profile-post"><img src="https://picsum.photos/seed/6/200/200"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Postingan</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <img src="" id="modalImage" style="width: 100%; border-radius: 10px;">
+        </div>
+    </div>
+
+    <script>
+        // ===== DATA STORAGE (localStorage) =====
+        let currentUser = null;
+        let posts = JSON.parse(localStorage.getItem('classgram_posts')) || [
+            {
+                id: 1,
+                user: { username: 'guru_bahasa', name: 'Bu Ani', avatar: 'https://i.pravatar.cc/150?img=12' },
+                image: 'https://picsum.photos/seed/upacara/600/400',
+                caption: 'Upacara hari Senin berjalan dengan khidmat. Bangga melihat siswa-siswi IX.B sangat disiplin! 🇮🇩',
+                likes: 15,
+                comments: [
+                    { user: 'siswa01', text: 'Seru banget bu!' },
+                    { user: 'siswa02', text: 'Saya hampir telat hehe' }
+                ],
+                timestamp: '2024-01-15T08:00:00'
+            },
+            {
+                id: 2,
+                user: { username: 'siswa03', name: 'Budi', avatar: 'https://i.pravatar.cc/150?img=5' },
+                image: 'https://picsum.photos/seed/pramuka/600/400',
+                caption: 'Latihan pramuka kemarin seru banget! 🔥 #IXBStrong',
+                likes: 23,
+                comments: [
+                    { user: 'siswa04', text: 'Kakaknya galak sih wkwk' },
+                    { user: 'siswa05', text: 'Tapi seru kan!' }
+                ],
+                timestamp: '2024-01-14T15:30:00'
+            },
+            {
+                id: 3,
+                user: { username: 'siswa06', name: 'Siti', avatar: 'https://i.pravatar.cc/150?img=8' },
+                image: 'https://picsum.photos/seed/ulangan/600/400',
+                caption: 'Ulangan Matematika hari ini... doakan ya teman-teman! 📝🙏',
+                likes: 18,
+                comments: [
+                    { user: 'siswa07', text: 'Semoga nilainya bagus!' },
+                    { user: 'siswa01', text: 'Aamiin! Kita pasti bisa!' }
+                ],
+                timestamp: '2024-01-13T10:15:00'
+            }
+        ];
+
+        let chats = JSON.parse(localStorage.getItem('classgram_chats')) || [
+            { sender: 'siswa02', text: 'Halo semua!', time: '10:30' },
+            { sender: 'siswa01', text: 'Hai!', time: '10:31' },
+            { sender: 'siswa04', text: 'Ada PR Matematika?', time: '10:35' }
+        ];
+
+        let users = JSON.parse(localStorage.getItem('classgram_users')) || [
+            {
+                username: 'siswa01',
+                password: '123456',
+                name: 'Siswa Satu',
+                class: 'IX.B',
+                avatar: 'https://i.pravatar.cc/150?img=1'
+            },
+            {
+                username: 'siswa02',
+                password: '123456',
+                name: 'Siswa Dua',
+                class: 'IX.B',
+                avatar: 'https://i.pravatar.cc/150?img=2'
+            },
+            {
+                username: 'siswa03',
+                password: '123456',
+                name: 'Budi',
+                class: 'IX.B',
+                avatar: 'https://i.pravatar.cc/150?img=5'
+            }
+        ];
+
+        // ===== AUTH FUNCTIONS =====
+        function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('classgram_user', JSON.stringify(user));
+                showNotification('Login berhasil! Selamat datang di Classgram IX.B 🎉');
+                setTimeout(() => {
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('app').style.display = 'flex';
+                    loadFeed();
+                    updateSidebar();
+                }, 1000);
+            } else {
+                showNotification('Username atau password salah!', true);
+            }
+        }
+
+        function register() {
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const name = document.getElementById('regName').value;
+            const kelas = document.getElementById('regClass').value;
+
+            if (!username || !password || !name || !kelas) {
+                showNotification('Semua field harus diisi!', true);
+                return;
+            }
+
+            if (users.some(u => u.username === username)) {
+                showNotification('Username sudah digunakan!', true);
+                return;
+            }
+
+            const newUser = {
+                username,
+                password,
+                name,
+                class: kelas,
+                avatar: `https://i.pravatar.cc/150?img=${Math.floor(Math.random() * 50) + 1}`
+            };
+
+            users.push(newUser);
+            localStorage.setItem('classgram_users', JSON.stringify(users));
+
+            showNotification('Registrasi berhasil! Silakan login.', false, () => {
+                showLogin();
+            });
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('classgram_user');
+            document.getElementById('app').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'block';
+            showNotification('Logout berhasil! Sampai jumpa 👋');
+        }
+
+        function showLogin() {
+            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'block';
+        }
+
+        function showRegister() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('registerPage').style.display = 'block';
+        }
+
+        // ===== UI FUNCTIONS =====
+        function showFeed() {
+            document.getElementById('feedSection').style.display = 'block';
+            document.getElementById('createPostSection').style.display = 'none';
+            document.getElementById('chatSection').style.display = 'none';
+            document.getElementById('profileSection').style.display = 'none';
+            loadFeed();
+        }
+
+        function showChat() {
+            document.getElementById('feedSection').style.display = 'none';
+            document.getElementById('createPostSection').style.display = 'none';
+            document.getElementById('chatSection').style.display = 'flex';
+            document.getElementById('profileSection').style.display = 'none';
+            loadChat();
+            document.getElementById('chatBadge').style.display = 'none';
+        }
+
+        function showProfile() {
+            document.getElementById('feedSection').style.display = 'none';
+            document.getElementById('createPostSection').style.display = 'none';
+            document.getElementById('chatSection').style.display = 'none';
+            document.getElementById('profileSection').style.display = 'flex';
+        }
+
+        function showCreatePost() {
+            document.getElementById('feedSection').style.display = 'none';
+            document.getElementById('createPostSection').style.display = 'block';
+            document.getElementById('chatSection').style.display = 'none';
+            document.getElementById('profileSection').style.display = 'none';
+        }
+
+        function updateSidebar() {
+            if (currentUser) {
+                document.getElementById('sidebarAvatar').src = currentUser.avatar;
+                document.getElementById('sidebarName').textContent = currentUser.name;
+                document.getElementById('sidebarClass').textContent = currentUser.class;
+                document.getElementById('profileAvatar').src = currentUser.avatar;
+                document.getElementById('profileName').textContent = currentUser.name;
+                document.getElementById('profileUsername').textContent = `@${currentUser.username}`;
+            }
+        }
+
+        // ===== FEED FUNCTIONS =====
+        function loadFeed() {
+            const feedSection = document.getElementById('feedSection');
+            feedSection.innerHTML = '';
+
+            // Create post button at top
+            const createBtn = document.createElement('div');
+            createBtn.className = 'post';
+            createBtn.innerHTML = `
+                <div style="padding: 20px; text-align: center; color: var(--primary); cursor: pointer;" onclick="showCreatePost()">
+                    <i class="fas fa-plus-circle" style="font-size: 48px; margin-bottom: 10px;"></i>
+                    <p style="font-weight: 600;">Buat Postingan Baru</p>
+                </div>
+            `;
+            feedSection.appendChild(createBtn);
+
+            // Load posts
+            posts.slice().reverse().forEach(post => {
+                const postElement = document.createElement('div');
+                postElement.className = 'post';
+                postElement.innerHTML = `
+                    <div class="post-header">
+                        <img src="${post.user.avatar}" alt="${post.user.name}">
+                        <div>
+                            <h4>${post.user.name}</h4>
+                            <span>${formatTime(post.timestamp)}</span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <img src="${post.image}" alt="Post image" onclick="openImageModal('${post.image}')">
+                    </div>
+                    <div class="post-actions">
+                        <i class="fas fa-heart like-btn ${post.likedBy?.includes(currentUser?.username) ? 'liked' : ''}" 
+                           onclick="likePost(${post.id}, this)"></i>
+                        <span>${post.likes} suka</span>
+                        <i class="fas fa-comment" onclick="scrollToComments(${post.id})"></i>
+                    </div>
+                    <div class="post-caption">
+                        <p><strong>${post.user.name}</strong>${post.caption}</p>
+                    </div>
+                    <div class="post-comments" id="comments-${post.id}">
+                        ${post.comments.map(comment => `
+                            <div class="comment">
+                                <img src="${users.find(u => u.username === comment.user)?.avatar || 'https://i.pravatar.cc/150'}">
+                                <div class="comment-text">
+                                    <strong>${comment.user}</strong>${comment.text}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="add-comment">
+                        <input type="text" placeholder="Tambahkan komentar..." 
+                               onkeypress="if(event.key==='Enter') addComment(${post.id}, this)">
+                        <button onclick="addComment(${post.id}, this.previousElementSibling)">Kirim</button>
+                    </div>
+                `;
+                feedSection.appendChild(postElement);
+            });
+        }
+
+        function createPost() {
+            const caption = document.getElementById('postCaption').value.trim();
+            
+            if (!caption) {
+                showNotification('Caption tidak boleh kosong!', true);
+                return;
+            }
+
+            const newPost = {
+                id: Date.now(),
+                user: {
+                    username: currentUser.username,
+                    name: currentUser.name,
+                    avatar: currentUser.avatar
+                },
+                image: `https://picsum.photos/seed/${Date.now()}/600/400`,
+                caption: caption,
+                likes: 0,
+                comments: [],
+                timestamp: new Date().toISOString(),
+                likedBy: []
+            };
+
+            posts.unshift(newPost);
+            localStorage.setItem('classgram_posts', JSON.stringify(posts));
+
+            showNotification('Postingan berhasil dibuat! 🎉');
+            document.getElementById('postCaption').value = '';
+            showFeed();
+        }
+
+        function likePost(postId, element) {
+            const post = posts.find(p => p.id === postId);
+            
+            if (!post.likedBy) post.likedBy = [];
+            
+            const index = post.likedBy.indexOf(currentUser.username);
+            
+            if (index === -1) {
+                // Like
+                post.likedBy.push(currentUser.username);
+                post.likes++;
+                element.classList.add('liked');
+                showNotification('Postingan disukai! ❤️');
+            } else {
+                // Unlike
+                post.likedBy.splice(index, 1);
+                post.likes--;
+                element.classList.remove('liked');
+            }
+            
+            localStorage.setItem('classgram_posts', JSON.stringify(posts));
+            loadFeed();
+        }
+
+        function addComment(postId, input) {
+            const text = input.value.trim();
+            
+            if (!text) return;
+            
+            const post = posts.find(p => p.id === postId);
+            
+            post.comments.push({
+                user: currentUser.username,
+                text: text,
+                timestamp: new Date().toISOString()
+            });
+            
+            localStorage.setItem('classgram_posts', JSON.stringify(posts));
+            
+            input.value = '';
+            loadFeed();
+            scrollToComments(postId);
+        }
+
+        function scrollToComments(postId) {
+            const commentsSection = document.getElementById(`comments-${postId}`);
+            if (commentsSection) {
+                commentsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                commentsSection.parentElement.querySelector('input').focus();
+            }
+        }
+
+        // ===== CHAT FUNCTIONS =====
+        function loadChat() {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+
+            chats.forEach(chat => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${chat.sender === currentUser.username ? 'sent' : 'received'}`;
+                messageDiv.innerHTML = `
+                    <strong>${chat.sender === currentUser.username ? 'Kamu' : chat.sender}</strong>
+                    ${chat.text}
+                    <div style="font-size: 10px; margin-top: 3px; opacity: 0.7; text-align: right;">${chat.time}</div>
+                `;
+                chatMessages.appendChild(messageDiv);
+            });
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            const now = new Date();
+            const time = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+            chats.push({
+                sender: currentUser.username,
+                text: text,
+                time: time
+            });
+
+            localStorage.setItem('classgram_chats', JSON.stringify(chats));
+
+            input.value = '';
+            loadChat();
+        }
+
+        // ===== IMAGE MODAL =====
+        function openImageModal(imageUrl) {
+            document.getElementById('modalImage').src = imageUrl;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // ===== NOTIFICATION =====
+        function showNotification(message, error = false, callback = null) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.backgroundColor = error ? '#ff4444' : 'white';
+            notification.style.color = error ? 'white' : '#262626';
+            notification.style.display = 'block';
+
+            if (callback) {
+                setTimeout(callback, 3000);
+            }
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function formatTime(isoString) {
+            const date = new Date(isoString);
+            const now = new Date();
+            const diff = now - date;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+            if (hours < 1) return 'Baru saja';
+            if (hours < 24) return `${hours} jam yang lalu`;
+            if (days < 7) return `${days} hari yang lalu`;
+            return date.toLocaleDateString('id-ID');
+        }
+
+        // ===== INIT =====
+        window.onload = function() {
+            const savedUser = localStorage.getItem('classgram_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('app').style.display = 'flex';
+                loadFeed();
+                updateSidebar();
+            }
+        };
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>
